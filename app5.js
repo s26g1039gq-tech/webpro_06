@@ -40,6 +40,13 @@ let warming = [
   {id:4, formula:"CH2F2", name:"ジフルオロメタン", cause:"エアコンや冷蔵機器の稼働時の漏洩など", GWP:675},
 ]
 
+let ken = [
+  {id:1, area:12584, name:"新潟県", region:"中部地方", pop:2083103, loca:"米，日本酒，枝豆，金属加工品など"},
+  {id:2, area:5156.487, name:"千葉県", region:"関東地方", pop:6255125, loca:"落花生，なし，びわ，さつまいもなど"},
+  {id:3, area:6098.22, name:"茨城県", region:"関東地方", pop:2770432, loca:"干し芋，メロン，蓮根，栗など"},
+  {id:4, area:4612.09, name:"京都府", region:"近畿地方", pop:2485781, loca:"宇治茶，京菓子，西陣織など"},
+]
+
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('db2', { data: station });
@@ -279,6 +286,64 @@ app.post("/gas/update/:number", (req, res) => {
   warming[req.params.number].GWP = req.body.GWP;
   console.log( warming );
   res.redirect('/gas' );
+});
+
+app.get("/prefecture", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('prefecture', {data: ken} );
+});
+
+app.get("/prefecture/create", (req, res) => {
+  res.redirect('/public/prefecture_new.html');
+})
+
+app.get("/prefecture/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = ken[ number ];
+  res.render('prefecture_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/prefecture/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  ken.splice( req.params.number, 1 );
+  res.redirect('/prefecture' );
+});
+
+app.post("/prefecture", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = ken.length + 1;
+  const area = req.body.area;
+  const name = req.body.name;
+  const region = req.body.region;
+  const pop = req.body.pop;
+  const loca = req.body.loca;
+  ken.push( { id: id, area: area, name: name, region: region, pop: pop, loca: loca} );
+  console.log( ken );
+  res.render('prefecture', {data: ken} );
+});
+
+
+app.get("/prefecture/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = ken[ number ];
+  res.render('prefecture_edit', {id: number, data: detail} );
+});
+
+app.post("/prefecture/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  ken[req.params.number].area = req.body.area;
+  ken[req.params.number].name = req.body.name;
+  ken[req.params.number].region = req.body.region;
+  ken[req.params.number].pop = req.body.pop;
+  ken[req.params.number].loca = req.body.loca;
+  console.log( ken );
+  res.redirect('/prefecture' );
 });
 
 app.get("/hello1", (req, res) => {

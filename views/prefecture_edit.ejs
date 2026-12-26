@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/prefecture/update/<%= data.id - 1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>面積</td><td><input type="number" name="area" value="<%= data.area %>"></td></tr>
+      <tr><td>都道府県名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>地方名</td><td><input type="text" name="region" value="<%= data.region %>"></td></tr>
+      <tr><td>人口</td><td><input type="number" name="pop" value="<%= data.pop %>"></td></tr>
+      <tr><td>名産品</td><td><input type="text" name="loca" value="<%= data.loca %>"></td></tr>
+    </table>
+    <input type="submit" values="登録">
+  </form>
+  <a href="/prefecture/">一覧に戻る</a>
+</body>
+</html>
