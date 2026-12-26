@@ -24,6 +24,15 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+let musics = [
+  {id:1, composer:"ベートーヴェン", name:"交響曲第3番　変ホ長調　作品55　『英雄』", genre:"交響曲", year:1805},
+  {id:2, composer:"ベートーヴェン", name:"交響曲第5番　ハ短調　作品67　（運命）", genre:"交響曲", year:1808},
+  {id:3, composer:"ベートーヴェン", name:"ピアノ協奏曲第5番　変ホ長調　作品73　（皇帝）", genre:"協奏曲", year:1809},
+  {id:4, composer:"ベートーヴェン", name:"ピアノソナタ第14番　嬰ハ短調　（月光）", genre:"ピアノ独奏曲", year:1801},
+  {id:5, composer:"ホルスト", name:"作品32, H. 125　『惑星』", genre:"組曲", year:1916},
+  {id:6, composer:"ドヴォルザーク", name:"交響曲第9番　ホ短調　『新世界より』", genre:"交響曲", year:1892},
+];
+
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('db2', { data: station });
@@ -95,6 +104,62 @@ app.get("/keiyo_add", (req, res) => {
   let newdata = { id: id, code: code, name: name };
   station.push( newdata );
   res.redirect('public/keiyo_add.html');
+});
+
+app.get("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('music', {data: musics} );
+});
+
+app.get("/music/create", (req, res) => {
+  res.redirect('/public/music_new.html');
+})
+
+app.get("/music/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = musics[ number ];
+  res.render('music_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/music/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  musics.splice( req.params.number, 1 );
+  res.redirect('/music' );
+});
+
+app.post("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = musics.length + 1;
+  const composer = req.body.composer;
+  const name = req.body.name;
+  const genre = req.body.genre;
+  const year = req.body.year;
+  musics.push( { id: id, composer: composer, name: name, genre: genre, year: year} );
+  console.log( musics );
+  res.render('music', {data: musics} );
+});
+
+
+app.get("/music/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = musics[ number ];
+  res.render('music_edit', {id: number, data: detail} );
+});
+
+app.post("/music/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  musics[req.params.number].composer = req.body.composer;
+  musics[req.params.number].name = req.body.name;
+  musics[req.params.number].genre = req.body.genre;
+  musics[req.params.number].year = req.body.year;
+  console.log( musics );
+  res.redirect('/music' );
 });
 
 app.get("/hello1", (req, res) => {
