@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset=""utf-8>
+        <title>温室効果ガスシステム</title>
+    </head>
+    <body>
+        <h2>温室効果ガスの詳細</h2>
+        <table>
+            <tr><th>ID</th><th>化学式</th><th>ガス名</th></tr>
+            <% let number = 0 %>
+            <% for( let row of data ) { %>
+                <tr><td><%= row.id %></td>
+                <td><%= row.formula %></td>
+                <td><a href="/gas/<%= number %>"><%= row.name %></a></td></tr>
+                <% number += 1 %>
+            <% } %>
+        </table>
+        <a href="/gas/create">追加</a>
+    </body>
+</html>

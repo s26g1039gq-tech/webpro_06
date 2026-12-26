@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/gas/update/<%= data.id - 1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>化学式</td><td><input type="text" name="formula" value="<%= data.formula %>"></td></tr>
+      <tr><td>楽曲名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>楽曲のジャンル</td><td><input type="text" name="cause" value="<%= data.cause %>"></td></tr>
+      <tr><td>作曲年代</td><td><input type="number" name="GWP" value="<%= data.GWP %>"></td></tr>
+    </table>
+    <input type="submit" values="登録">
+  </form>
+  <a href="/gas/">一覧に戻る</a>
+</body>
+</html>

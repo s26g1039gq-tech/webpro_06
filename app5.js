@@ -33,6 +33,13 @@ let musics = [
   {id:6, composer:"ドヴォルザーク", name:"交響曲第9番　ホ短調　『新世界より』", genre:"交響曲", year:1892},
 ];
 
+let warming = [
+  {id:1, formula:"CO2", name:"二酸化炭素", cause:"化石燃料の燃焼，セメントの製造など", GWP:1},
+  {id:2, formula:"CH4", name:"メタン", cause:"永久凍土の融解，水田や廃棄物の埋立地など", GWP:27},
+  {id:3, formula:"N2O", name:"一酸化二窒素", cause:"下水処理や廃棄物の燃焼，窒素肥料を使った農地からの放出など", GWP:273},
+  {id:4, formula:"CH2F2", name:"ジフルオロメタン", cause:"エアコンや冷蔵機器の稼働時の漏洩など", GWP:675},
+]
+
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('db2', { data: station });
@@ -160,6 +167,118 @@ app.post("/music/update/:number", (req, res) => {
   musics[req.params.number].year = req.body.year;
   console.log( musics );
   res.redirect('/music' );
+});
+
+app.get("/gas", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('gas', {data: warming} );
+});
+
+app.get("/gas/create", (req, res) => {
+  res.redirect('/public/gas_new.html');
+})
+
+app.get("/gas/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = warming[ number ];
+  res.render('gas_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/gas/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  warming.splice( req.params.number, 1 );
+  res.redirect('/gas' );
+});
+
+app.post("/gas", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = warming.length + 1;
+  const formula = req.body.formula;
+  const name = req.body.name;
+  const cause = req.body.cause;
+  const GWP = req.body.GWP;
+  warming.push( { id: id, formula: formula, name: name, cause: cause, GWP: GWP} );
+  console.log( warming );
+  res.render('gas', {data: warming} );
+});
+
+
+app.get("/gas/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = warming[ number ];
+  res.render('gas_edit', {id: number, data: detail} );
+});
+
+app.post("/gas/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  warming[req.params.number].formula = req.body.formula;
+  warming[req.params.number].name = req.body.name;
+  warming[req.params.number].cause = req.body.cause;
+  warming[req.params.number].GWP = req.body.GWP;
+  console.log( warming );
+  res.redirect('/gas' );
+});
+
+app.get("/gas", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('gas', {data: warming} );
+});
+
+app.get("/gas/create", (req, res) => {
+  res.redirect('/public/gas_new.html');
+})
+
+app.get("/gas/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = warming[ number ];
+  res.render('gas_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/gas/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  warming.splice( req.params.number, 1 );
+  res.redirect('/gas' );
+});
+
+app.post("/gas", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = warming.length + 1;
+  const formula = req.body.formula;
+  const name = req.body.name;
+  const cause = req.body.cause;
+  const GWP = req.body.GWP;
+  warming.push( { id: id, formula: formula, name: name, cause: cause, GWP: GWP} );
+  console.log( warming );
+  res.render('gas', {data: warming} );
+});
+
+
+app.get("/gas/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = warming[ number ];
+  res.render('gas_edit', {id: number, data: detail} );
+});
+
+app.post("/gas/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  warming[req.params.number].formula = req.body.formula;
+  warming[req.params.number].name = req.body.name;
+  warming[req.params.number].cause = req.body.cause;
+  warming[req.params.number].GWP = req.body.GWP;
+  console.log( warming );
+  res.redirect('/gas' );
 });
 
 app.get("/hello1", (req, res) => {

@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>化学式</td><td><%= data.formula %></td></tr>
+    <tr><td>発生要因</td><td><%= data.cause %></td></tr>
+    <tr><td>地球温暖化係数</td><td><%= data.GWP %></td></tr>
+  </table>
+  <a href="/gas/edit/<%= id %>">編集</a>
+  <a href="/gas">一覧に戻る</a>
+  <a href="/gas/delete/<%= id %>">削除</a>
+</body>
+</html>
